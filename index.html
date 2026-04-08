@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old Growth Tree Care | Pittsburgh, PA</title>
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary-green: #234d20;
+            --light-green: #77ab59;
+            --accent-wood: #c99a5c;
+            --bg-light: #f4f6f4;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-heading: 'Georgia', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: normal;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-wood);
+        }
+
+        .phone-btn {
+            background-color: var(--accent-wood);
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 8rem 5%;
+            text-align: center;
+            border-bottom: 8px solid var(--accent-wood);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #d1e2c9;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background-color: #5c8d42;
+        }
+
+        /* Trust Banner */
+        .trust-banner {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        .trust-banner h3 {
+            font-size: 1.5rem;
+            color: var(--accent-wood);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-green);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: #ffffff;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--light-green);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+
+        /* Footer / Contact */
+        footer {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-wood);
+        }
+
+        .footer-col p {
+            margin-bottom: 0.8rem;
+            color: #d1e2c9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            color: #a4bea0;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Can be replaced with a hamburger menu later */
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero {
+                padding: 5rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Old Growth Tree Care</a>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <a href="tel:4122138303" class="phone-btn">(412) 213-8303</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Expert Care for Mature Trees</h1>
+        <p>Providing professional pruning, tree removal, and comprehensive care for the trees of Castle Shannon and the greater Pittsburgh area.</p>
+        <a href="tel:4122138303" class="cta-btn">Request a Consultation</a>
+    </header>
+
+    <section class="trust-banner">
+        <h3>Rated 4.9 / 5 Stars based on 47 Google Reviews</h3>
+        <p>Trusted by homeowners throughout Pittsburgh, PA</p>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Mature Tree Care</h3>
+                <p>Specialized attention and maintenance plans to ensure the long-term health, stability, and beauty of your oldest and most valuable trees.</p>
+            </div>
+            <div class="service-card">
+                <h3>Professional Pruning</h3>
+                <p>Strategic branch removal to improve tree structure, allow clearance, mitigate hazards, and promote optimal growth patterns.</p>
+            </div>
+            <div class="service-card">
+                <h3>Safe Tree Removal</h3>
+                <p>Careful and fully equipped removal of dead, diseased, or hazardous trees with minimal impact to your surrounding property.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Old Growth Tree Care</h4>
+                <p>Dedicated to preserving the canopy of Pennsylvania through expert arboriculture and safe practices.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Phone: (412) 213-8303</p>
+                <p>Available for estimates and service inquiries.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Location</h4>
+                <p>1058 Thornwood Dr</p>
+                <p>Pittsburgh, PA 15234</p>
+                <p>Serving Castle Shannon and surrounding areas.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Old Growth Tree Care. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
