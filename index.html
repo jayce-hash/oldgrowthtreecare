@@ -3,20 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Old Growth Tree Care | Pittsburgh, PA</title>
+    <meta name="description" content="Monarca Landscape offers premier design and build services for luxury outdoor living spaces in Los Angeles, Orange County, and the Inland Empire. Specializing in 3D designs, hardscaping, turf, and custom patios.">
+    <meta name="keywords" content="luxury landscaping, outdoor living, hardscape, 3D landscape design, artificial turf, pavers, concrete, Los Angeles landscaping, Orange County landscape, Inland Empire landscape design">
+    <title>Monarca Landscape | Luxury Outdoor Living & Design in Southern California</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
     <style>
-        /* CSS Reset & Variables */
+        /* CSS Variables for Brand Identity */
         :root {
-            --primary-green: #234d20;
-            --light-green: #77ab59;
-            --accent-wood: #c99a5c;
-            --bg-light: #f4f6f4;
-            --text-dark: #1a1a1a;
-            --text-light: #ffffff;
-            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            --font-heading: 'Georgia', serif;
+            /* Colors */
+            --color-bg-base: #0a0a0a;
+            --color-bg-surface: #141414;
+            --color-bg-elevated: #1e1e1e;
+            --color-text-primary: #f8f8f2;
+            --color-text-secondary: #a1a1aa;
+            --color-accent: #c5a059; /* Elegant Gold */
+            --color-accent-hover: #e0bc75;
+            --color-monarch: #d94f04; /* Subtle Monarch Orange for micro-interactions */
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            /* Spacing */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
         }
 
+        /* Reset & Base Styles (Mobile First) */
         * {
             margin: 0;
             padding: 0;
@@ -24,266 +43,509 @@
         }
 
         body {
-            font-family: var(--font-main);
-            color: var(--text-dark);
-            background-color: var(--bg-light);
+            background-color: var(--color-bg-base);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Typography */
-        h1, h2, h3 {
+        h1, h2, h3, h4 {
             font-family: var(--font-heading);
-            font-weight: normal;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
         }
 
-        /* Navigation */
-        nav {
-            background-color: var(--primary-green);
-            color: var(--text-light);
-            padding: 1rem 5%;
+        p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            font-size: 0.95rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-accent);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--color-accent-hover);
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 var(--spacing-sm);
+            margin: 0 auto;
+        }
+
+        /* Reusable Components */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: transparent;
+            color: var(--color-accent);
+            border: 1px solid var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--color-accent);
+            color: var(--color-bg-base);
+            border-color: var(--color-accent);
+        }
+
+        .btn-solid {
+            background-color: var(--color-accent);
+            color: var(--color-bg-base);
+        }
+
+        .btn-solid:hover {
+            background-color: transparent;
+            color: var(--color-accent);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            padding: 1.5rem var(--spacing-sm);
         }
 
         .logo {
-            font-size: 1.5rem;
             font-family: var(--font-heading);
-            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--color-text-primary);
             letter-spacing: 1px;
-            text-decoration: none;
-            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
         }
 
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            margin-left: 2rem;
-            font-size: 1rem;
-            transition: color 0.3s;
+        .logo span {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-accent);
+            margin-top: 0.2rem;
         }
 
-        .nav-links a:hover {
-            color: var(--accent-wood);
-        }
-
-        .phone-btn {
-            background-color: var(--accent-wood);
-            color: var(--text-dark);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-weight: bold;
+        .nav-links {
+            display: none; /* Hidden on mobile by default */
         }
 
         /* Hero Section */
         .hero {
-            background-color: var(--primary-green);
-            color: var(--text-light);
-            padding: 8rem 5%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            border-bottom: 8px solid var(--accent-wood);
+            position: relative;
+            background: radial-gradient(circle at center, var(--color-bg-surface) 0%, var(--color-bg-base) 100%);
+            padding-top: 80px; /* Offset for fixed header */
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(var(--color-text-secondary) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-accent);
+            font-size: 0.8rem;
+            margin-bottom: var(--spacing-sm);
+            display: block;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+            font-size: 2.8rem;
+            margin-bottom: var(--spacing-md);
         }
 
         .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
-            color: #d1e2c9;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            background-color: var(--light-green);
-            color: var(--text-light);
-            padding: 1rem 2rem;
-            text-decoration: none;
-            font-size: 1.1rem;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-btn:hover {
-            background-color: #5c8d42;
-        }
-
-        /* Trust Banner */
-        .trust-banner {
-            background-color: var(--text-dark);
-            color: var(--text-light);
-            text-align: center;
-            padding: 2rem 5%;
-        }
-
-        .trust-banner h3 {
-            font-size: 1.5rem;
-            color: var(--accent-wood);
         }
 
         /* Services Section */
         .services {
-            padding: 5rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
+            padding: var(--spacing-xl) 0;
+            background-color: var(--color-bg-base);
         }
 
-        .section-title {
+        .section-header {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: var(--primary-green);
+            margin-bottom: var(--spacing-lg);
         }
 
-        .service-grid {
+        .section-header h2 {
+            font-size: 2.2rem;
+        }
+
+        .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
         }
 
         .service-card {
-            background-color: #ffffff;
-            padding: 3rem 2rem;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-            border-top: 4px solid var(--light-green);
+            background-color: var(--color-bg-surface);
+            padding: var(--spacing-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
         .service-card:hover {
             transform: translateY(-5px);
+            border-color: var(--color-accent);
         }
 
         .service-card h3 {
             font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary-green);
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        /* Footer / Contact */
-        footer {
-            background-color: var(--primary-green);
-            color: var(--text-light);
-            padding: 4rem 5% 2rem;
+        .service-card h3::before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--color-monarch);
         }
 
-        .footer-content {
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: var(--spacing-sm);
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.3rem 0.6rem;
+            background-color: var(--color-bg-elevated);
+            color: var(--color-text-secondary);
+            border-radius: 2px;
+        }
+
+        /* Split Section (About / Details) */
+        .split-section {
+            padding: var(--spacing-xl) 0;
+            background-color: var(--color-bg-surface);
+        }
+
+        .split-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 3rem;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
         }
 
-        .footer-col h4 {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent-wood);
+        .split-text h2 {
+            font-size: 2.2rem;
         }
 
-        .footer-col p {
-            margin-bottom: 0.8rem;
-            color: #d1e2c9;
+        .feature-list {
+            list-style: none;
+            margin-top: var(--spacing-md);
         }
 
-        .footer-bottom {
+        .feature-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-accent);
+            border-radius: 50%;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: var(--spacing-xl) 0;
             text-align: center;
-            padding-top: 2rem;
-            color: #a4bea0;
-            font-size: 0.9rem;
+            background: linear-gradient(180deg, var(--color-bg-base) 0%, var(--color-bg-surface) 100%);
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
         }
 
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .phone-number {
+            display: inline-block;
+            font-size: 2.5rem;
+            font-family: var(--font-heading);
+            color: var(--color-accent);
+            margin: var(--spacing-md) 0;
+            letter-spacing: 2px;
+        }
+
+        .service-areas {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-bg-base);
+            padding: var(--spacing-md) 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        /* --- Desktop Optimization (Media Queries) --- */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1200px;
+                padding: 0 var(--spacing-md);
+            }
+
+            .nav-container {
+                padding: 1.5rem var(--spacing-md);
+            }
+
             .nav-links {
-                display: none; /* Can be replaced with a hamburger menu later */
+                display: flex;
+                gap: 2rem;
             }
+
+            .nav-links a {
+                color: var(--color-text-primary);
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-weight: 600;
+            }
+
+            .nav-links a:hover {
+                color: var(--color-accent);
+            }
+
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 4.5rem;
             }
-            .hero {
-                padding: 5rem 5%;
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-lg);
+            }
+
+            .split-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .split-text {
+                padding-right: var(--spacing-lg);
+            }
+
+            /* Abstract decorative block replacing images */
+            .abstract-visual {
+                height: 100%;
+                min-height: 400px;
+                background: linear-gradient(135deg, var(--color-bg-elevated) 0%, var(--color-bg-base) 100%);
+                border: 1px solid rgba(197, 160, 89, 0.2);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .abstract-visual::before {
+                content: '';
+                position: absolute;
+                top: -50%; left: -50%;
+                width: 200%; height: 200%;
+                background: radial-gradient(circle, rgba(197, 160, 89, 0.05) 0%, transparent 60%);
+                animation: rotate 20s linear infinite;
+            }
+
+            @keyframes rotate {
+                100% { transform: rotate(360deg); }
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
     </style>
 </head>
 <body>
 
-    <nav>
-        <a href="#" class="logo">Old Growth Tree Care</a>
-        <div class="nav-links">
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-            <a href="tel:4122138303" class="phone-btn">(412) 213-8303</a>
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                MONARCA
+                <span>Landscape</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#contact">Contact</a>
+            </nav>
         </div>
-    </nav>
-
-    <header class="hero">
-        <h1>Expert Care for Mature Trees</h1>
-        <p>Providing professional pruning, tree removal, and comprehensive care for the trees of Castle Shannon and the greater Pittsburgh area.</p>
-        <a href="tel:4122138303" class="cta-btn">Request a Consultation</a>
     </header>
 
-    <section class="trust-banner">
-        <h3>Rated 4.9 / 5 Stars based on 47 Google Reviews</h3>
-        <p>Trusted by homeowners throughout Pittsburgh, PA</p>
+    <section class="hero">
+        <div class="hero-content container">
+            <span class="hero-subtitle">Premier Design & Build</span>
+            <h1>Luxury Outdoor Living</h1>
+            <p>Elevating properties across Southern California with custom, high-end landscaping, 3D designs, and meticulous hardscape craftsmanship.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#contact" class="btn btn-solid">Start Your Project</a>
+                <a href="#services" class="btn">Explore Services</a>
+            </div>
+        </div>
     </section>
 
     <section id="services" class="services">
-        <h2 class="section-title">Our Services</h2>
-        <div class="service-grid">
-            <div class="service-card">
-                <h3>Mature Tree Care</h3>
-                <p>Specialized attention and maintenance plans to ensure the long-term health, stability, and beauty of your oldest and most valuable trees.</p>
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Capabilities</h2>
+                <p>Comprehensive solutions for residential and commercial estates.</p>
             </div>
-            <div class="service-card">
-                <h3>Professional Pruning</h3>
-                <p>Strategic branch removal to improve tree structure, allow clearance, mitigate hazards, and promote optimal growth patterns.</p>
-            </div>
-            <div class="service-card">
-                <h3>Safe Tree Removal</h3>
-                <p>Careful and fully equipped removal of dead, diseased, or hazardous trees with minimal impact to your surrounding property.</p>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <h3>Design & Conceptualization</h3>
+                    <p>Transforming ideas into reality before ground is broken. We offer state-of-the-art visualization tailored to your property's unique topography.</p>
+                    <div class="service-tags">
+                        <span class="tag">3D Designs</span>
+                        <span class="tag">Consultation</span>
+                        <span class="tag">Planning</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Premium Hardscaping</h3>
+                    <p>Architectural foundations that define your outdoor space. From sleek modern patios to structural retaining walls built for longevity.</p>
+                    <div class="service-tags">
+                        <span class="tag">Cement</span>
+                        <span class="tag">Walls</span>
+                        <span class="tag">Patios</span>
+                        <span class="tag">Pavers</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Lush Softscaping</h3>
+                    <p>Curated greenery and flawless ground cover. We balance the structural elements with vibrant, sustainable organic designs.</p>
+                    <div class="service-tags">
+                        <span class="tag">Artificial Turf</span>
+                        <span class="tag">Tree Installation</span>
+                        <span class="tag">Soil Prep</span>
+                        <span class="tag">Grading</span>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <footer id="contact">
-        <div class="footer-content">
-            <div class="footer-col">
-                <h4>Old Growth Tree Care</h4>
-                <p>Dedicated to preserving the canopy of Pennsylvania through expert arboriculture and safe practices.</p>
+    <section id="expertise" class="split-section">
+        <div class="container split-content">
+            <div class="split-text">
+                <h2>The Monarca Standard</h2>
+                <p>We are not just a landscape company; we are creators of luxury outdoor environments. Our "Premier Design and Build" philosophy ensures that a single, cohesive team manages your project from the initial 3D rendering to the final concrete pour.</p>
+                <p>Whether it is a commercial property requiring a massive overhaul or a residential estate looking for an elegant outdoor kitchen and patio, our attention to detail remains uncompromising.</p>
+                
+                <ul class="feature-list">
+                    <li>End-to-End Project Management</li>
+                    <li>Advanced Irrigation Systems</li>
+                    <li>Walkway Design & Fabrication</li>
+                    <li>Dedicated Lawn Maintenance Packages</li>
+                </ul>
             </div>
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <p>Phone: (412) 213-8303</p>
-                <p>Available for estimates and service inquiries.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Location</h4>
-                <p>1058 Thornwood Dr</p>
-                <p>Pittsburgh, PA 15234</p>
-                <p>Serving Castle Shannon and surrounding areas.</p>
+            <div class="abstract-visual">
+                <div style="position: absolute; top: 20%; left: 20%; width: 60%; height: 60%; border: 1px solid var(--color-accent); transform: rotate(15deg); opacity: 0.3;"></div>
+                <div style="position: absolute; top: 30%; left: 30%; width: 40%; height: 40%; background-color: var(--color-accent); opacity: 0.05;"></div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Old Growth Tree Care. All rights reserved.</p>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Send a Direct Message or Text us to schedule your consultation.</p>
+            
+            <a href="tel:3237625080" class="phone-number">323-762-5080</a>
+            
+            <div class="service-areas">
+                Servicing Los Angeles • Orange County • Inland Empire
+            </div>
+            
+            <br>
+            <a href="tel:3237625080" class="btn btn-solid">Contact Us Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem; align-items: center;">
+                MONARCA<span>Landscape</span>
+            </div>
+            <p>&copy; 2026 Monarca Landscape. All Rights Reserved. Luxury Outdoor Living in SoCal.</p>
         </div>
     </footer>
 
